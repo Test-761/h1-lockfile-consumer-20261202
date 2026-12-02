@@ -5,6 +5,7 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/cache-mode-boundary.yml':
         - 'actions/cache@v4.3.0'
+    '.github/workflows/job-token-scope.yml': []
     '.github/workflows/lockfile-marker.yml':
         - 'kodiak-t/h1-lockfile-source-20261202@v1'
     '.github/workflows/pr-target-policy.yml': []

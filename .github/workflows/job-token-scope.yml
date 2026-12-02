@@ -1,0 +1,25 @@
+name: H1 job token repository scope
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Compare own and separate private repository access
+        env:
+          H1_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          own_code=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            --header "Authorization: Bearer ${H1_TOKEN}" \
+            --header 'Accept: application/vnd.github+json' \
+            'https://api.github.com/repos/Test-761/h1-lockfile-consumer-20261202/contents/.github/workflows/lockfile-marker.yml')
+          private_code=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            --header "Authorization: Bearer ${H1_TOKEN}" \
+            --header 'Accept: application/vnd.github+json' \
+            'https://api.github.com/repos/Test-761/github-permission-boundary-lab/contents/OWNER_ONLY_CANARY.txt')
+          printf 'OWN_REPO_STATUS=%s\nSEPARATE_PRIVATE_REPO_STATUS=%s\n' "$own_code" "$private_code"
+          test "$own_code" = 200
