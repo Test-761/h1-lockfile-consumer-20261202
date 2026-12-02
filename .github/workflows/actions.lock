@@ -3,12 +3,19 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/cache-mode-boundary.yml':
+        - 'actions/cache@v4.3.0'
     '.github/workflows/lockfile-marker.yml':
         - 'kodiak-t/h1-lockfile-source-20261202@v1'
     '.github/workflows/pr-target-policy.yml': []
     '.github/workflows/transitive-lockfile.yml':
         - 'kodiak-t/h1-transitive-action-20261202@v1'
 dependencies:
+    'actions/cache@v4.3.0':
+        ref: 'v4.3.0'
+        commit: 'sha1-0057852bfaa89a56745cba8c7296529d2fc39830'
+        owner_id: 44036562
+        repo_id: 215566462
     'kodiak-t/h1-lockfile-source-20261202@v1':
         ref: 'v1'
         commit: 'sha1-9cba11069dbee5d359826b25676196ca219b6b70'

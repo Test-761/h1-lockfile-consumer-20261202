@@ -1,0 +1,32 @@
+name: H1 cache mode boundary
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  denied:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    cache-mode: read
+    steps:
+      - name: Create inert cache marker
+        run: printf '%s\n' 'H1_CACHE_DENIED' > h1-cache-marker.txt
+      - name: Attempt save with overridden client mode
+        uses: actions/cache/save@v4.3.0
+        env:
+          ACTIONS_CACHE_MODE: write
+        with:
+          path: h1-cache-marker.txt
+          key: h1-cache-denied-${{ github.run_id }}
+  allowed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    cache-mode: write
+    steps:
+      - name: Create inert cache marker
+        run: printf '%s\n' 'H1_CACHE_ALLOWED' > h1-cache-marker.txt
+      - name: Save positive control
+        uses: actions/cache/save@v4.3.0
+        with:
+          path: h1-cache-marker.txt
+          key: h1-cache-allowed-${{ github.run_id }}
