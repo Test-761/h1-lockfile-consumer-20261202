@@ -5,9 +5,19 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/lockfile-marker.yml':
         - 'kodiak-t/h1-lockfile-source-20261202@v1'
+    '.github/workflows/pr-target-policy.yml': []
+    '.github/workflows/transitive-lockfile.yml':
+        - 'kodiak-t/h1-transitive-action-20261202@v1'
 dependencies:
     'kodiak-t/h1-lockfile-source-20261202@v1':
         ref: 'v1'
         commit: 'sha1-9cba11069dbee5d359826b25676196ca219b6b70'
         owner_id: 361520482
         repo_id: 1480637040
+    'kodiak-t/h1-transitive-action-20261202@v1':
+        ref: 'v1'
+        commit: 'sha1-a48a6f8e2ee45993bb721fd646dcd4d062a33cf2'
+        owner_id: 361520482
+        repo_id: 1480650330
+        uses:
+            - 'kodiak-t/h1-lockfile-source-20261202@v1'

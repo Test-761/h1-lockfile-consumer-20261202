@@ -1,0 +1,12 @@
+name: H1 transitive lockfile marker
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Run transitive action marker
+        uses: Kodiak-T/h1-transitive-action-20261202@v1
